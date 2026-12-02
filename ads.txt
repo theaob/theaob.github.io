@@ -1,0 +1,2 @@
+# Authorised sellers of ads on this website (https://iabtechlab.com/ads-txt/).
+google.com, pub-3615836489279250, DIRECT, f08c47fec0942fa0
