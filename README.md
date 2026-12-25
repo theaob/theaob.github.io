@@ -1,6 +1,6 @@
 # theaob.github.io
 
-Onur Baykal's developer site, served by GitHub Pages as plain static files.
+The website of The AoB Software Works (Onur Baykal's apps, games and tools), served by GitHub Pages as plain static files.
 
 - `index.html`: showcase home page.
 - `games/<name>/`: one page per app or game (used as the Play Store developer/app website).
