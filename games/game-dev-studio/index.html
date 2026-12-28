@@ -3,110 +3,423 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Game Dev Studio</title>
-  <meta name="description" content="Make hit games, beat rival studios and grow from a garage to a campus. A management sim for Android and the web." />
+  <title>Game Dev Studio · A game studio tycoon for Android</title>
+  <meta name="description" content="Make hit games, beat rival studios and grow from a 1985 garage to a campus. A pixel-art game studio tycoon for Android." />
+  <link rel="canonical" href="https://theaob.github.io/games/game-dev-studio/" />
   <link rel="icon" href="img/icon-192.png" />
+  <link rel="apple-touch-icon" href="img/icon-192.png" />
+  <link rel="preload" href="fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="theme-color" content="#1b2433" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#efe4cf" media="(prefers-color-scheme: light)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The AoB Software Works" />
   <meta property="og:title" content="Game Dev Studio" />
   <meta property="og:description" content="Make hit games, beat rival studios and grow from a garage to a campus." />
+  <meta property="og:url" content="https://theaob.github.io/games/game-dev-studio/" />
   <meta property="og:image" content="https://theaob.github.io/games/game-dev-studio/img/feature.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="500" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://theaob.github.io/games/game-dev-studio/img/feature.png" />
   <script data-goatcounter="https://theaob.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <style>
-    :root {
-      --bg: #efe4cf;
-      --card: #fff8ea;
-      --ink: #2b2622;
-      --muted: #6b5f50;
-      --accent: #dc4b2a;
-      --line: #d6c5a5;
-      color-scheme: light;
+    @font-face {
+      font-family: "Silkscreen";
+      src: url("fonts/silkscreen-latin-400-normal.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
     }
+    @font-face {
+      font-family: "Silkscreen";
+      src: url("fonts/silkscreen-latin-700-normal.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    /* The game's "night cabinet" palette, with its "daylight cabinet" for light mode. */
+    :root {
+      --bg: #1b2433;
+      --bg2: #232f42;
+      --card: #2c3a52;
+      --line: #3f5170;
+      --ink: #0c1018;
+      --text: #f4ecd6;
+      --muted: #9fb0c8;
+      --accent: #ff5b3a;
+      --accent-dark: #c23a1f;
+      --accent2: #ffcc33;
+      --accent2-dark: #c79400;
+      --good: #49e08a;
+      --well: #10161f;
+      --scan: rgba(255, 255, 255, 0.03);
+      --glow: rgba(255, 91, 58, 0.18);
+      --px: 3px;
+      --display: "Silkscreen", ui-monospace, monospace;
+      color-scheme: dark;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #efe4cf;
+        --bg2: #e2d3b6;
+        --card: #fff8ea;
+        --line: #c9b896;
+        --ink: #2b2622;
+        --text: #2b2622;
+        --muted: #6b5f50;
+        --accent: #e2482a;
+        --accent-dark: #a8331a;
+        --accent2: #ffc933;
+        --accent2-dark: #c28f00;
+        --good: #1f8a4c;
+        --well: #e8dcc2;
+        --scan: rgba(0, 0, 0, 0.025);
+        --glow: rgba(226, 72, 42, 0.14);
+        color-scheme: light;
+      }
+    }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { overflow-x: clip; }
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        linear-gradient(var(--scan) 1px, transparent 1px) 0 0 / 100% 4px,
+        var(--bg);
     }
-    main { max-width: 860px; margin: 0 auto; padding: 32px 16px 56px; }
-    header { display: flex; gap: 18px; align-items: center; }
-    header img { width: 88px; height: 88px; border-radius: 22px; }
-    h1 { font-size: 2.2rem; line-height: 1.05; margin: 0 0 6px; letter-spacing: -0.5px; }
-    .lead { margin: 0; color: var(--muted); font-size: 1.1rem; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; }
-    .btn {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 14px;
-      border: 3px solid var(--ink);
-      box-shadow: 0 4px 0 var(--ink);
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent2-dark); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Notched pixel frame: a square box with its corners bitten out. */
+    .frame {
       background: var(--card);
-      color: var(--ink);
-      font-weight: 700;
-      text-decoration: none;
+      box-shadow:
+        0 calc(-1 * var(--px)) 0 0 var(--ink), 0 var(--px) 0 0 var(--ink),
+        calc(-1 * var(--px)) 0 0 0 var(--ink), var(--px) 0 0 0 var(--ink),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.22), inset 0 3px 0 rgba(255, 255, 255, 0.06);
     }
-    .btn.primary { background: var(--accent); color: #fff8ea; }
-    .btn[aria-disabled="true"] { opacity: 0.65; }
-    .feature { width: 100%; height: auto; border-radius: 18px; margin: 24px 0; border: 3px solid var(--ink); display: block; }
-    .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 28px; }
-    .shots img { width: 100%; height: auto; border-radius: 14px; border: 3px solid var(--ink); display: block; }
-    @media (max-width: 640px) { .shots { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 1.8rem; } }
-    h2 { font-size: 1.25rem; margin: 28px 0 8px; }
-    ul { padding-left: 1.2em; margin: 0; }
-    li { margin: 4px 0; }
-    .card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 16px 18px; }
-    footer { margin-top: 40px; color: var(--muted); font-size: 0.95rem; }
-    a { color: var(--accent); }
+
+    .pixel { font-family: var(--display); font-weight: 400; letter-spacing: 1px; line-height: 1.15; }
+    h1, h2, h3 { margin: 0; }
+    h2 {
+      font-family: var(--display);
+      font-weight: 400;
+      color: var(--accent2);
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      line-height: 1.15;
+      text-shadow: 3px 3px 0 var(--ink);
+      margin-bottom: 10px;
+    }
+    @media (prefers-color-scheme: light) {
+      h2 { color: var(--accent); text-shadow: 3px 3px 0 var(--accent2); }
+    }
+    .kicker { margin: 0 0 28px; color: var(--muted); max-width: 640px; }
+    section { padding: 56px 0; }
+
+    /* Top bar */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: var(--display); font-size: 0.95rem; }
+    .brand img { width: 36px; height: 36px; image-rendering: auto; }
+    .topbar nav { display: flex; gap: 18px; font-size: 0.95rem; }
+    .topbar nav a { color: var(--muted); text-decoration: none; }
+    .topbar nav a:hover { color: var(--text); }
+    @media (max-width: 640px) { .topbar nav { display: none; } }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+      padding: 32px 0 64px;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -40px 0 auto auto;
+      width: 70%;
+      height: 120%;
+      background: radial-gradient(closest-side, var(--glow), transparent);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(2.6rem, 8vw, 4.6rem);
+      line-height: 1;
+      color: var(--accent2);
+      text-shadow: 4px 4px 0 var(--ink), 8px 8px 0 var(--accent-dark);
+      margin-bottom: 22px;
+    }
+    @media (prefers-color-scheme: light) {
+      .hero h1 { color: var(--accent); text-shadow: 4px 4px 0 var(--ink), 8px 8px 0 var(--accent2); }
+    }
+    .lead { font-size: clamp(1.1rem, 2.4vw, 1.3rem); margin: 0 0 26px; max-width: 34ch; }
+    .lead mark { background: none; color: var(--accent2); font-weight: 700; }
+    @media (prefers-color-scheme: light) { .lead mark { color: var(--accent); } }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 30px; padding: 0; list-style: none; }
+    .tag {
+      font-family: var(--display);
+      font-size: 0.78rem;
+      padding: 7px 12px;
+      background: var(--well);
+      color: var(--text);
+      box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink);
+    }
+    .tag.hot { background: var(--accent); color: #fff8ea; }
+
+    /* Coin-op buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 24px 16px;
+      font-family: var(--display);
+      font-size: 1.05rem;
+      color: #1b1407;
+      background: var(--accent2);
+      text-decoration: none;
+      box-shadow:
+        0 calc(-1 * var(--px)) 0 0 var(--ink), 0 var(--px) 0 0 var(--ink),
+        calc(-1 * var(--px)) 0 0 0 var(--ink), var(--px) 0 0 0 var(--ink),
+        inset 0 -6px 0 var(--accent2-dark), 0 9px 0 0 var(--ink);
+      transition: transform 0.08s ease;
+    }
+    .btn:hover { color: #1b1407; transform: translateY(-2px); }
+    .btn:active { transform: translateY(4px); box-shadow:
+        0 calc(-1 * var(--px)) 0 0 var(--ink), 0 var(--px) 0 0 var(--ink),
+        calc(-1 * var(--px)) 0 0 0 var(--ink), var(--px) 0 0 0 var(--ink),
+        inset 0 -3px 0 var(--accent2-dark), 0 5px 0 0 var(--ink); }
+    .btn svg { width: 24px; height: 24px; flex: none; }
+    .btn small { display: block; font-size: 0.62rem; opacity: 0.75; letter-spacing: 1px; }
+    .btn.red { background: var(--accent); color: #fff8ea; box-shadow:
+        0 calc(-1 * var(--px)) 0 0 var(--ink), 0 var(--px) 0 0 var(--ink),
+        calc(-1 * var(--px)) 0 0 0 var(--ink), var(--px) 0 0 0 var(--ink),
+        inset 0 -6px 0 var(--accent-dark), 0 9px 0 0 var(--ink); }
+    .btn.red:hover { color: #fff8ea; }
+    .note { margin: 22px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+    /* Phone */
+    .phone {
+      width: min(300px, 78vw);
+      margin: 0 auto;
+      padding: 12px;
+      background: var(--ink);
+      box-shadow: 0 0 0 3px var(--line), 12px 12px 0 0 var(--accent-dark);
+      transform: rotate(2deg);
+    }
+    .phone img { width: 100%; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; text-align: left; gap: 48px; }
+      .phone { transform: none; }
+    }
+
+    /* Stats strip */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 0; margin: 0; list-style: none; }
+    .stats li { padding: 18px 12px 20px; text-align: center; }
+    .stats b { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 5vw, 2.6rem); color: var(--good); line-height: 1.1; }
+    .stats span { color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 0; margin: 0; list-style: none; counter-reset: step; }
+    .steps li { padding: 14px 14px 18px; counter-increment: step; display: flex; flex-direction: column; }
+    .steps img { width: 100%; aspect-ratio: 9 / 13; object-fit: cover; object-position: top; margin-bottom: 14px; background: var(--well); }
+    .steps h3 { font-family: var(--display); font-weight: 400; font-size: 1rem; line-height: 1.25; margin-bottom: 6px; display: flex; gap: 10px; align-items: center; }
+    .steps h3::before {
+      content: counter(step);
+      flex: none;
+      width: 28px; height: 28px;
+      display: grid; place-items: center;
+      background: var(--accent); color: #fff8ea;
+      font-size: 0.9rem;
+    }
+    .steps p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } .steps img { aspect-ratio: 4 / 3; } }
+
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .feature { padding: 20px 20px 22px; }
+    .feature .ico { font-size: 1.7rem; line-height: 1; display: inline-grid; place-items: center; width: 52px; height: 52px; background: var(--well); margin-bottom: 14px; }
+    .feature h3 { font-family: var(--display); font-weight: 400; font-size: 1rem; line-height: 1.25; margin-bottom: 6px; color: var(--text); }
+    .feature p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 220px;
+      gap: 22px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 8px 6px 22px;
+      margin: 0 -6px;
+      list-style: none;
+      scrollbar-color: var(--accent) var(--well);
+    }
+    .gallery li { scroll-snap-align: start; }
+    .gallery figure { margin: 0; padding: 8px; }
+    .gallery figcaption { font-size: 0.88rem; color: var(--muted); padding: 10px 4px 2px; line-height: 1.35; }
+    .gallery img { width: 100%; }
+
+    /* CTA band */
+    .cta { padding: 34px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .cta h2 { margin: 0 0 4px; }
+    .cta p { margin: 0; color: var(--muted); }
+
+    /* Support */
+    .support { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .support .frame { padding: 20px 22px; }
+    .support h3 { font-family: var(--display); font-weight: 400; font-size: 1rem; margin-bottom: 8px; }
+    .support p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+    .support p + p { margin-top: 10px; }
+    @media (max-width: 720px) { .support { grid-template-columns: 1fr; } }
+
+    footer { padding: 40px 0 56px; color: var(--muted); font-size: 0.92rem; border-top: 3px dashed var(--line); margin-top: 24px; }
+    footer p { margin: 0 0 8px; max-width: 720px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <img src="img/icon-192.png" alt="" width="88" height="88" />
-      <div>
-        <h1>Game Dev Studio</h1>
-        <p class="lead">Make hit games, beat rival studios and grow from a garage to a campus.</p>
-      </div>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/"><img src="img/icon-192.png" alt="" width="36" height="36" />The AoB Software Works</a>
+      <nav aria-label="Page sections">
+        <a href="#how">How it plays</a>
+        <a href="#features">Features</a>
+        <a href="#screens">Screenshots</a>
+        <a href="#support">Support</a>
+      </nav>
     </header>
 
-    <div class="buttons">
-      <a class="btn primary" href="https://play.google.com/store/apps/details?id=io.github.theaob.gamedevstudio">Get it on Google Play</a>
-      <a class="btn" href="https://github.com/theaob/game-dev-studio">Source on GitHub</a>
-    </div>
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Game<br />Dev<br />Studio</h1>
+          <p class="lead">Start in a garage in 1985 with one computer and a big dream. Make <mark>hit games</mark>, beat rival studios and grow into a campus by 2025.</p>
+          <ul class="tags">
+            <li class="tag hot">1985 → 2025</li>
+            <li class="tag">Free on Android</li>
+            <li class="tag">English · Türkçe</li>
+          </ul>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=io.github.theaob.gamedevstudio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h2v2h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H7v2H5zm2 4v10h2v-2h2v-2h2v-2h-2V9H9V7z"/></svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+          <p class="note">Optional reward ads and an occasional full-screen ad, which a one-time purchase removes.</p>
+        </div>
+        <div class="phone">
+          <img src="img/1-studio.jpg" alt="The studio office, with the team at their desks and a developer in the zone" width="540" height="960" />
+        </div>
+      </div>
 
-    <img class="feature" src="img/feature.png" alt="Game Dev Studio: a 3D office full of developers making games, with three game box covers" width="1024" height="500" />
+      <ul class="stats" aria-label="The game in numbers">
+        <li class="frame"><b>40</b><span>years of game history</span></li>
+        <li class="frame"><b>24</b><span>topics to make games about</span></li>
+        <li class="frame"><b>10</b><span>genres, 3 of them to research</span></li>
+        <li class="frame"><b>34</b><span>fictional consoles, handhelds and phones</span></li>
+      </ul>
 
-    <p>Start in a garage in 1985 with a single computer and a big dream. Forty years later, will your studio be a legend? Pick a topic and a genre, choose a platform, guide your team through development and wait for the reviews to roll in. Great games win fans and money; flops can sink you.</p>
+      <section id="how">
+        <h2>How a hit gets made</h2>
+        <p class="kicker">Every game is a bet. Pick the right idea for the right platform at the right time, and the money and fans roll in. Get it wrong and the reviews will tell you.</p>
+        <ol class="steps">
+          <li class="frame">
+            <img src="img/2-new-game.jpg" alt="Picking a topic for a new game, with a perfect match" loading="lazy" width="540" height="960" />
+            <h3>Pick the idea</h3>
+            <p>Choose a topic, a genre and a platform. Some mixes are great, a few are perfect, and some are terrible.</p>
+          </li>
+          <li class="frame">
+            <img src="img/8-garage.jpg" alt="A solo developer at work in the garage" loading="lazy" width="540" height="960" />
+            <h3>Make it</h3>
+            <p>Guide your team through three phases, balance design against tech, then polish out the bugs.</p>
+          </li>
+          <li class="frame">
+            <img src="img/3-review.jpg" alt="Launch-day reviews from four magazines" loading="lazy" width="540" height="960" />
+            <h3>Face the critics</h3>
+            <p>Four magazines review every release. Their scores decide your sales and how many new fans you win.</p>
+          </li>
+          <li class="frame">
+            <img src="img/4-goty.jpg" alt="A game winning Game of the Year" loading="lazy" width="540" height="960" />
+            <h3>Win big</h3>
+            <p>Chase Critics' Choice, Masterpiece and Game of the Year, then cash in with a sequel.</p>
+          </li>
+        </ol>
+      </section>
 
-    <div class="shots">
-      <img src="img/1-studio.jpg" alt="The studio office with a developer in the zone" loading="lazy" width="540" height="960" />
-      <img src="img/2-new-game.jpg" alt="Picking a topic for a new game, with a perfect match" loading="lazy" width="540" height="960" />
-      <img src="img/3-review.jpg" alt="Launch-day reviews from four magazines" loading="lazy" width="540" height="960" />
-      <img src="img/4-goty.jpg" alt="A game winning Game of the Year" loading="lazy" width="540" height="960" />
-      <img src="img/5-keynote.jpg" alt="A console maker unveiling a new console" loading="lazy" width="540" height="960" />
-      <img src="img/6-games.jpg" alt="The collection of released games with scores, sales and profit" loading="lazy" width="540" height="960" />
-      <img src="img/7-detail.jpg" alt="A game's page with revenue, profit and money made against cost" loading="lazy" width="540" height="960" />
-      <img src="img/8-garage.jpg" alt="The garage where every studio starts" loading="lazy" width="540" height="960" />
-    </div>
+      <section id="features">
+        <h2>Run the whole studio</h2>
+        <p class="kicker">There is more to a studio than making games.</p>
+        <div class="features">
+          <div class="frame feature"><span class="ico" aria-hidden="true">🧑‍💻</span><h3>Hire and train</h3><p>Build a team of designers and coders, train them up and keep your stars from being poached by rivals.</p></div>
+          <div class="frame feature"><span class="ico" aria-hidden="true">🏢</span><h3>Grow your office</h3><p>Move from the garage to a campus, decorate it your way and watch the 3D office fill up. The studio cat comes too.</p></div>
+          <div class="frame feature"><span class="ico" aria-hidden="true">⚙️</span><h3>Build engines</h3><p>Research 3D graphics, physics and online play, then build your own engines to make better games.</p></div>
+          <div class="frame feature"><span class="ico" aria-hidden="true">📣</span><h3>Market it</h3><p>Build hype with trailers and previews, book a booth at the yearly GameExpo and push sales after launch.</p></div>
+          <div class="frame feature"><span class="ico" aria-hidden="true">🎮</span><h3>Ride the consoles</h3><p>New consoles arrive with a keynote and old ones fade away. Be first on the hot new platform.</p></div>
+          <div class="frame feature"><span class="ico" aria-hidden="true">📈</span><h3>Watch the money</h3><p>Every game gets a report card with what it cost, what it earned and the week it paid for itself.</p></div>
+        </div>
+      </section>
 
-    <h2>Features</h2>
-    <ul>
-      <li>24 topics, 7 genres and 18 fictional platforms that rise and fall over four decades.</li>
-      <li>Hire and train a team, research better engines and move from a garage to a campus.</li>
-      <li>Build hype, book a booth at the yearly GameExpo and push sales after launch.</li>
-      <li>Yearly trends and rival studios in the industry news.</li>
-      <li>Charts for every game: what it cost, what it earned and when it paid for itself.</li>
-    </ul>
+      <section id="screens">
+        <h2>Screenshots</h2>
+        <p class="kicker">Swipe or scroll for more.</p>
+        <ul class="gallery">
+          <li><figure class="frame"><img src="img/1-studio.jpg" alt="The studio office with a developer in the zone" loading="lazy" width="540" height="960" /><figcaption>Your studio at work</figcaption></figure></li>
+          <li><figure class="frame"><img src="img/2-new-game.jpg" alt="Picking a topic for a new game, with a perfect match" loading="lazy" width="540" height="960" /><figcaption>Find the perfect match</figcaption></figure></li>
+          <li><figure class="frame"><img src="img/3-review.jpg" alt="Launch-day reviews from four magazines" loading="lazy" width="540" height="960" /><figcaption>Launch-day reviews</figcaption></figure></li>
+          <li><figure class="frame"><img src="img/4-goty.jpg" alt="A game winning Game of the Year" loading="lazy" width="540" height="960" /><figcaption>Game of the Year</figcaption></figure></li>
+          <li><figure class="frame"><img src="img/5-keynote.jpg" alt="A console maker unveiling a new console" loading="lazy" width="540" height="960" /><figcaption>A new console keynote</figcaption></figure></li>
+          <li><figure class="frame"><img src="img/6-games.jpg" alt="The collection of released games with scores, sales and profit" loading="lazy" width="540" height="960" /><figcaption>Your whole collection</figcaption></figure></li>
+          <li><figure class="frame"><img src="img/7-detail.jpg" alt="A game's page with revenue, profit and money made against cost" loading="lazy" width="540" height="960" /><figcaption>Every game's report card</figcaption></figure></li>
+          <li><figure class="frame"><img src="img/8-garage.jpg" alt="The garage where every studio starts" loading="lazy" width="540" height="960" /><figcaption>Where it all begins</figcaption></figure></li>
+        </ul>
+      </section>
 
-    <h2>Support and privacy</h2>
-    <div class="card">
-      <p style="margin-top:0">Found a bug or have an idea? <a href="https://github.com/theaob/game-dev-studio/issues">Open an issue on GitHub</a>.</p>
-      <p style="margin-bottom:0">The Android app shows ads from Google AdMob (optional reward videos and an occasional full-screen ad) and offers a one-time purchase to remove the full-screen ads. Read the <a href="https://github.com/theaob/game-dev-studio/blob/main/store/privacy-policy.md">privacy policy</a>.</p>
-    </div>
+      <div class="frame cta">
+        <div>
+          <h2>Ready, player one?</h2>
+          <p>Your garage is waiting. Free on Google Play.</p>
+        </div>
+        <a class="btn red" href="https://play.google.com/store/apps/details?id=io.github.theaob.gamedevstudio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h2v2h2v2h2v2h2v2h2v2h-2v2h-2v2h-2v2H7v2H5zm2 4v10h2v-2h2v-2h2v-2h-2V9H9V7z"/></svg>
+          <span><small>Get it on</small>Google Play</span>
+        </a>
+      </div>
+
+      <section id="support">
+        <h2>Support and privacy</h2>
+        <div class="support">
+          <div class="frame">
+            <h3>Found a bug?</h3>
+            <p>Have a bug to report or an idea for the game? <a href="https://github.com/theaob/game-dev-studio/issues">Tell me about it here</a>.</p>
+          </div>
+          <div class="frame">
+            <h3>Ads and privacy</h3>
+            <p>The Android app shows ads from Google AdMob (optional reward videos and an occasional full-screen ad) and offers a one-time purchase to remove the full-screen ads.</p>
+            <p>Read the <a href="https://github.com/theaob/game-dev-studio/blob/main/store/privacy-policy.md">privacy policy</a>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <footer>
       <p>Game Dev Studio is a personal project, made by me in my own time. It is not affiliated with, endorsed by or related to any of my current or previous employers.</p>
       <p><a href="/support/">Support and privacy</a> · © The AoB Software Works · <a href="/">theaob.github.io</a></p>
     </footer>
-  </main>
+  </div>
 </body>
 </html>
