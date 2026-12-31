@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tombala · Host your own game night</title>
+  <meta name="description" content="Turkish Tombala for the browser. Run one Docker image, share a code, and everyone plays from their own phone." />
+  <link rel="canonical" href="https://theaob.github.io/games/tombala/" />
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0a3833" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The AoB Software Works" />
+  <meta property="og:title" content="Tombala" />
+  <meta property="og:description" content="Run one Docker image, share a code, and everyone plays from their own phone." />
+  <meta property="og:url" content="https://theaob.github.io/games/tombala/" />
+  <meta property="og:image" content="https://theaob.github.io/games/tombala/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="fonts/paytone-one.woff2" as="font" type="font/woff2" crossorigin />
+  <script data-goatcounter="https://theaob.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <style>
+    @font-face { font-family: "Paytone One"; src: url(fonts/paytone-one.woff2) format("woff2"); font-display: swap; }
+    :root {
+      --cloth: #0e4b45; --cloth-deep: #0a3833; --text: #f3f9f6; --soft: #b9d6cf;
+      --paper: #fdfdf9; --ink: #1c2524; --muted: #52615d; --line: #d5dfda; --tint: #eaf1ed;
+      --velvet: #cf2440; --velvet-deep: #8d1229; --gold: #ffd23f;
+      --display: "Paytone One", "Arial Black", sans-serif;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: #a3152c; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; }
+    h2 { font-size: clamp(1.7rem, 4.5vw, 2.3rem); }
+    h3 { font-size: 1.25rem; }
+
+    .cloth {
+      color: var(--text);
+      background: var(--cloth) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36'%3E%3Cpath d='M18 5l5 13-5 13-5-13zM5 18l13-5 13 5-13 5z' fill='%23115750'/%3E%3C/svg%3E");
+    }
+    .cloth a:not(.btn) { color: var(--text); }
+    .top { padding: 18px 0; font-size: 0.95rem; }
+    .hero { padding: 26px 0 72px; display: grid; gap: 40px; }
+    .hero h1 { font-size: clamp(3.2rem, 11vw, 5.4rem); line-height: 1; }
+    .lead { margin: 16px 0 26px; font-size: 1.2rem; max-width: 32em; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 12px; font: 400 1.08rem/1 var(--display); text-decoration: none; color: var(--ink); background: var(--paper); box-shadow: 0 4px 0 #a9bfb8; }
+    .btn.primary { color: #fff; background: var(--velvet); box-shadow: 0 4px 0 var(--velvet-deep); }
+    .btn:active { transform: translateY(4px); box-shadow: none; }
+    .facts { margin: 26px 0 0; color: var(--soft); font-size: 0.97rem; max-width: 32em; }
+    .screens { position: relative; padding: 0 0 34px 0; }
+    .screens .desk { width: 92%; margin-left: 8%; border-radius: 12px; box-shadow: 0 18px 44px rgb(0 0 0 / 0.45); }
+    .screens .phone { position: absolute; left: 0; bottom: 0; width: 27%; }
+    .phone { border-radius: 18px; border: 5px solid #06231f; box-shadow: 0 14px 34px rgb(0 0 0 / 0.45); }
+    @media (min-width: 900px) { .hero { grid-template-columns: 0.8fr 1.2fr; align-items: center; gap: 48px; padding: 34px 0 88px; } }
+
+    section { padding: 68px 0; }
+    .intro { margin: 10px 0 34px; color: var(--muted); max-width: 40em; }
+    .round { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 34px 26px; }
+    .round h3 { margin: 18px 0 6px; }
+    .round p { margin: 0; color: var(--muted); }
+    @media (max-width: 559px) {
+      .round { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 72%; overflow-x: auto; margin: 0 -20px; padding: 0 20px 24px; scroll-snap-type: x mandatory; scroll-padding: 20px; }
+      .round li { scroll-snap-align: start; }
+    }
+
+    .setup { background: var(--tint); }
+    .steps { display: grid; gap: 40px; }
+    .step { display: grid; gap: 8px 40px; }
+    .step > div:first-child p { margin: 8px 0 0; color: var(--muted); }
+    .step p { margin: 0 0 14px; }
+    @media (min-width: 820px) { .step { grid-template-columns: 300px 1fr; } }
+    .code { position: relative; margin: 0 0 14px; }
+    pre { margin: 0; padding: 16px 18px; border-radius: 12px; overflow-x: auto; color: var(--text); background: var(--cloth-deep); font: 0.92rem/1.6 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; }
+    .code.copyable pre { padding-top: 50px; }
+    .copy { position: absolute; top: 5px; right: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px; color: var(--gold); background: none; font: 600 0.92rem/1 system-ui, sans-serif; cursor: pointer; }
+    .copy:hover { background: var(--cloth); }
+    :not(pre) > code { padding: 1px 6px; border-radius: 6px; background: #dbe6e0; font: 0.9em ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid #c6d4cd; }
+    td code { white-space: nowrap; }
+
+    .faq { display: grid; gap: 28px 44px; margin-top: 30px; }
+    @media (min-width: 760px) { .faq { grid-template-columns: 1fr 1fr; } }
+    .faq p { margin: 8px 0 0; color: var(--muted); }
+
+    footer { padding: 34px 0 44px; font-size: 0.93rem; }
+    footer p { margin: 0 0 8px; max-width: 48em; color: var(--soft); }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="cloth">
+    <div class="wrap">
+      <nav class="top"><a href="/">← theaob.github.io</a></nav>
+      <div class="hero">
+        <div>
+          <h1>Tombala</h1>
+          <p class="lead">The Turkish New Year's Eve classic, played together in the browser. You run one Docker image; everyone else opens a link and plays from their own phone.</p>
+          <div class="buttons">
+            <a class="btn primary" href="#setup">Set it up</a>
+            <a class="btn" href="https://github.com/theaob/tombala" data-goatcounter-click="out:https://github.com/theaob/tombala">View on GitHub</a>
+          </div>
+          <p class="facts">Free, with the source on GitHub. No accounts, no database and nothing to install for players. The game itself is in Turkish.</p>
+        </div>
+        <div class="screens">
+          <img class="desk" src="img/desktop.webp" width="1440" height="900" alt="A game on a computer: the number 72 has just been drawn, two cards are being filled in, and the chat is open." />
+          <img class="phone" src="img/game.webp" width="585" height="1170" alt="The same game on a phone, with emoji reactions floating over the cards." />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <h2>How a round goes</h2>
+        <p class="intro">Up to 60 people can sit at one table. They join with a four-letter code, a link or a QR code, and anyone who arrives mid-game watches until the next round.</p>
+        <ol class="round">
+          <li><img class="phone" src="img/buy.webp" width="585" height="1170" loading="lazy" alt="Lobby of a staked room: card price, prize shares, the pot, and three cards bought." />
+            <h3>Take your cards</h3><p>Play for fun with one card each, or let the host set a card price and buy up to six.</p></li>
+          <li><img class="phone" src="img/game.webp" width="585" height="1170" loading="lazy" alt="A game in progress with a freshly drawn number and covered squares." />
+            <h3>Cover the numbers</h3><p>The host draws by hand or switches on automatic drawing. You cover your own numbers, so stay sharp.</p></li>
+          <li><img class="phone" src="img/win.webp" width="585" height="1170" loading="lazy" alt="A banner and confetti announce the first Çinko." />
+            <h3>Call it</h3><p>One full row is the first Çinko, two is the second, and the whole card is Tombala. The server checks every claim.</p></li>
+          <li><img class="phone" src="img/finish.webp" width="585" height="1170" loading="lazy" alt="Results: the winning card, what each prize paid, and everyone's running account." />
+            <h3>Settle up</h3><p>Winnings, ties and everyone's balance are worked out for you. The app only keeps score; it never handles payments.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="setup" id="setup">
+      <div class="wrap">
+        <h2>Set it up</h2>
+        <p class="intro">You need a computer or server with <a href="https://docs.docker.com/get-started/get-docker/">Docker</a>. The image runs on regular PCs and servers (amd64) and on 64-bit ARM boards such as a Raspberry Pi.</p>
+        <div class="steps">
+          <div class="step">
+            <div><h3>Start the server</h3><p>One command, nothing to configure.</p></div>
+            <div>
+              <div class="code"><pre><code>docker run -d --name tombala --restart unless-stopped -p 8081:3000 ghcr.io/theaob/tombala:latest</code></pre></div>
+              <p>The game is now at <code>http://localhost:8081</code>. To use another port, change <code>8081</code> and leave <code>3000</code> as it is.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div><h3>Or use Compose</h3><p>If you already have a compose file, add only the <code>tombala</code> part under <code>services</code>.</p></div>
+            <div>
+              <div class="code"><pre><code>services:
+  tombala:
+    image: ghcr.io/theaob/tombala:latest
+    container_name: tombala
+    restart: unless-stopped
+    ports:
+      - "8081:3000"
+    read_only: true</code></pre></div>
+              <div class="code"><pre><code>docker compose up -d tombala</code></pre></div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div><h3>Invite people</h3><p>Same Wi-Fi is enough for a night at home.</p></div>
+            <div>
+              <p>Open the game using the server's network address, for example <code>http://192.168.1.20:8081</code>, rather than <code>localhost</code>. The invite link and QR code use the address you opened, so other phones can only follow them if it works for them too.</p>
+              <p>Enter your name, press <strong>Oda kur</strong> (create room) and let everyone scan the code. When they are all in, press <strong>Oyunu başlat</strong> (start game).</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div><h3>Play over the internet</h3><p>Put it behind a reverse proxy with HTTPS.</p></div>
+            <div>
+              <p>HTTPS also lets phones keep their screen awake and open their own share menu. With Caddy, which gets the certificate for you:</p>
+              <div class="code"><pre><code>tombala.example.com {
+    reverse_proxy localhost:8081
+}</code></pre></div>
+              <p>With nginx, pass the WebSocket headers along inside your HTTPS server block:</p>
+              <div class="code"><pre><code>location / {
+    proxy_pass http://localhost:8081;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+}</code></pre></div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div><h3>Update</h3><p>Do this between games: rooms live in memory, so a restart ends them and clears their accounts and chat.</p></div>
+            <div>
+              <p>With Compose:</p>
+              <div class="code"><pre><code>docker compose pull tombala &amp;&amp; docker compose up -d tombala</code></pre></div>
+              <p>With <code>docker run</code>, fetch the new image, remove the old container and start it again with the first command:</p>
+              <div class="code"><pre><code>docker pull ghcr.io/theaob/tombala:latest &amp;&amp; docker rm -f tombala</code></pre></div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div><h3>Settings</h3><p>Optional environment variables.</p></div>
+            <div>
+              <table>
+                <thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Meaning</th></tr></thead>
+                <tbody>
+                  <tr><td><code>MAX_ROOMS</code></td><td>500</td><td>Rooms open at the same time</td></tr>
+                  <tr><td><code>PORT</code></td><td>3000</td><td>Port inside the container</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>If something is off</h2>
+        <div class="faq">
+          <div><h3>Phones can't open the link</h3><p>Check that you opened the game by the server's network address, that the phones are on the same network, and that the server's firewall allows port 8081.</p></div>
+          <div><h3>The page loads, but “Oda kur” stays grey</h3><p>The WebSocket connection isn't getting through. Behind a reverse proxy, check that it forwards upgrades on <code>/ws</code>.</p></div>
+          <div><h3>Someone lost their connection</h3><p>Opening the same link in the same browser brings back their seat, cards and marks. If the host is gone for 20 seconds, another player takes over.</p></div>
+          <div><h3>Can I run several copies?</h3><p>Not for the same address. Each copy keeps its own rooms, so players could land on different ones. A single container is enough.</p></div>
+          <div><h3>What does it store?</h3><p>The server writes nothing to disk and calls no other services. A player's browser remembers their name and their seat in the room.</p></div>
+          <div><h3>Found a bug or have an idea?</h3><p><a href="https://github.com/theaob/tombala/issues">Open an issue on GitHub</a>. The full rules and the source are <a href="https://github.com/theaob/tombala">there</a> too.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cloth">
+    <div class="wrap">
+      <p>Tombala is a personal project, made by me in my own time. It is not affiliated with, endorsed by or related to any of my current or previous employers.</p>
+      <p><a href="/support/">Support and privacy</a> · © The AoB Software Works · <a href="/">theaob.github.io</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Copy buttons only appear where the browser can copy.
+    if (navigator.clipboard) {
+      for (const box of document.querySelectorAll('.code')) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'copy';
+        button.textContent = 'Copy';
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(box.querySelector('code').textContent);
+            button.textContent = 'Copied';
+          } catch {
+            button.textContent = 'Could not copy';
+          }
+          setTimeout(() => (button.textContent = 'Copy'), 1800);
+        });
+        box.classList.add('copyable');
+        box.append(button);
+      }
+    }
+  </script>
+</body>
+</html>
