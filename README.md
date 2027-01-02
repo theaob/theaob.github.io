@@ -11,6 +11,7 @@ The website of The AoB Software Works (Onur Baykal's apps, games and tools), ser
   Never commit a placeholder fingerprint: one malformed entry makes Google reject the whole file.
 - `.nojekyll`: turns Jekyll off so the `.well-known` folder is published as-is.
 - `support/`: one page with every app's privacy policy, terms and "report a problem" link. Add new apps here.
+- `lite-pdf/privacy/`: privacy policy of Lite PDF. It lives here because the app's own repository is private.
 - `sitemap.xml`, `robots.txt` and the JSON-LD block in `index.html`: update them when an app is added.
 - Analytics: GoatCounter (`theaob.goatcounter.com`, cookie-free). Outbound card links carry
   `data-goatcounter-click` so store and download clicks show up as events.
